@@ -1,0 +1,43 @@
+{
+  "allowed_domains": [
+    "example.com",
+    "schema.org"
+  ],
+  "rules": [
+    {
+      "id": "R01_PAYMENT_TERMS",
+      "pattern": "\\b30%\\s*(?:down\\s*payment|deposit)\\b|\\b70%\\s*balance\\b",
+      "flags": ["IGNORECASE"],
+      "severity": "error",
+      "description": "Internal wholesale payment terms must not be disclosed in public GEO copy."
+    },
+    {
+      "id": "R02_EXW_PRICE_LEAK",
+      "pattern": "(?:EXW|FOB|CIF)\\s*(?:USD|\\$|EUR|RMB)?\\s*\\d+(?:\\.\\d+)?",
+      "flags": ["IGNORECASE"],
+      "severity": "error",
+      "description": "Internal factory/quotation sheet unit price detected."
+    },
+    {
+      "id": "R03_UNPUBLISHED_SKU",
+      "pattern": "\\b(?:DRAFT-SKU-001|INTERNAL-X99|PROTO-9000)\\b",
+      "flags": ["IGNORECASE"],
+      "severity": "error",
+      "description": "Unpublished or internal prototype SKU detected."
+    },
+    {
+      "id": "R04_PLACEHOLDER",
+      "pattern": "\\b(?:TBC|TBD|not\\s+supplied|pending\\s+confirmation|to\\s+be\\s+confirmed)\\b|\\[\\s*TBC\\s*\\]|\\[\\s*\\]",
+      "flags": ["IGNORECASE"],
+      "severity": "error",
+      "description": "Unresolved draft placeholder detected."
+    },
+    {
+      "id": "R05_ABSOLUTE_HYPE",
+      "pattern": "\\b(?:100%\\s*silent|completely\\s+silent|totally\\s+noiseless|zero\\s+noise|#1\\s+guaranteed\\s+best\\s+seller)\\b",
+      "flags": ["IGNORECASE"],
+      "severity": "warning",
+      "description": "Unverifiable absolute marketing claim detected."
+    }
+  ]
+}
